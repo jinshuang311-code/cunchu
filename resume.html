@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金爽 - 个人简历</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 飞书风格布局 */
+        .feishu-container {
+            display: flex;
+            min-height: 100vh;
+            background: #000000;
+            color: #ffffff;
+        }
+        
+        /* 左侧导航栏 - 飞书风格 */
+        .feishu-sidebar {
+            width: 280px;
+            background: rgba(255, 20, 147, 0.1);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 20, 147, 0.3);
+            padding: 2rem 1rem;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 20, 147, 0.3);
+        }
+        
+        .sidebar-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff1493;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+        }
+        
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            color: #cccccc;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 20, 147, 0.2);
+            color: #ffffff;
+            border-color: rgba(255, 20, 147, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .nav-link i {
+            margin-right: 0.8rem;
+            width: 20px;
+            text-align: center;
+            color: #ff1493;
+        }
+        
+        /* 主内容区域 - 黑粉配色 */
+        .feishu-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: #000000;
+        }
+        
+        .content-section {
+            background: rgba(255, 20, 147, 0.05);
+            border: 1px solid rgba(255, 20, 147, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            color: #ff1493;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(255, 20, 147, 0.3);
+            padding-bottom: 0.5rem;
+        }
+        
+        .info-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-label {
+            color: #ff1493;
+            font-weight: 500;
+            min-width: 100px;
+            margin-right: 1rem;
+        }
+        
+        .info-value {
+            color: #ffffff;
+        }
+        
+        .experience-item {
+            background: rgba(255, 20, 147, 0.1);
+            border: 1px solid rgba(255, 20, 147, 0.2);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .company {
+            color: #ff1493;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .position {
+            color: #cccccc;
+            margin-bottom: 0.5rem;
+        }
+        
+        .duration {
+            color: #999999;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .responsibilities {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .responsibilities li {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .responsibilities li:before {
+            content: "•";
+            color: #ff1493;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* 返回首页按钮 */
+        .back-home {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 1000;
+            background: rgba(255, 20, 147, 0.2);
+            border: 1px solid rgba(255, 20, 147, 0.5);
+            color: #ff1493;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-home:hover {
+            background: rgba(255, 20, 147, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .feishu-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                margin-bottom: 2rem;
+            }
+            
+            .feishu-content {
+                margin-left: 0;
+            }
+            
+            .nav-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .nav-item {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 光线流动背景 -->
+    <div class="light-trail" id="lightTrail"></div>
+    
+    <div class="feishu-container">
+        <!-- 左侧导航栏 -->
+        <aside class="feishu-sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">导航菜单</h2>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#personal-info" class="nav-link active">
+                            <i class="fas fa-user"></i>
+                            个人信息
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#strengths" class="nav-link">
+                            <i class="fas fa-star"></i>
+                            个人优势
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#experience" class="nav-link">
+                            <i class="fas fa-briefcase"></i>
+                            工作经历
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#education" class="nav-link">
+                            <i class="fas fa-graduation-cap"></i>
+                            教育背景
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="feishu-content">
+            <!-- 个人信息 -->
+            <section id="personal-info" class="content-section">
+                <h2 class="section-title">个人信息</h2>
+                
+                <div class="info-item">
+                    <span class="info-label">姓名：</span>
+                    <span class="info-value">金爽</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">性别：</span>
+                    <span class="info-value">女</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">年龄：</span>
+                    <span class="info-value">26岁</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">电话：</span>
+                    <span class="info-value">13130071830</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">邮箱：</span>
+                    <span class="info-value">js920089535@qq.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">工作经验：</span>
+                    <span class="info-value">3年</span>
+                </div>
+                <div class="info-item">
+                    <span class="极info-label">职位：</span>
+                    <span class="info-value">新媒体运营</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">期望薪资：</span>
+                    <span class="info-value">5-6K</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">期望城市：</极span>
+                    <span class="info-value">杭州</span>
+                </div>
+            </section>
+
+            <!-- 个人优势 -->
+            <section id="strengths" class="content-section">
+                <h2 class="section-title">个人优势</h2>
+                
+                <div class="experience-item">
+                    <p>ESTJ型人格，具备卓越的社交能力和组织能力，能够有效协调工作对接。积极接受新鲜事物，乐于挑战自我，拥有较强的学习能力，对数据有敏锐的洞察力。</p>
+                    <p>细心且responsibilities强，对待工作一丝不苟，具备高度的责任感和细致入微的工作态度。能够在快节奏环境中保证工作质量和效率，具有较强的分析判断能力，能够独立思考并快速准确地判断信息的有效性和合理性。</p>
+                    <p>会基础的修图和视频剪辑，熟练应用wps。</p>
+                </div>
+            </section>
+
+            <!-- 工作经历 -->
+            <section id="experience" class="content-section">
+                <h2 class="section-title">工作经历</h2>
+                
+                <!-- 杭州卡兹别克电子商务有限公司 -->
+                <div class="experience-item">
+                    <div class="company">杭州卡兹别克电子商务有限公司</div>
+                    <div class="position">媒介pr</div>
+                    <div class="duration">2025.07-至今</div>
+                    <ul class="responsibilities">
+                        <li>每月完成定量笔记合作目标，快速筛选调性匹配的博主。</li>
+                        <li>通过蒲公英平台及人工搜索，日均高效筛选50+潜力博主，建立博主资源库。</li>
+                        <li>独立完成博主谈判→内容检查&修改→发布跟进→数据回收闭环，每月稳定交付40+篇合格笔记。</li>
+                        <li>严格审核内容调性，确保博主视觉风格、产品呈现符合品牌标准。</li>
+                        <li>数据复盘优化，追踪笔记曝光、互动、成本效率等核心指标。</极li>
+                        <li>对数据敏感，能够通过数据分析优化工作流程。</li>
+                        <li>精通蒲公英后台及第三方数据分析工具(千瓜/新红/蝉妈妈等)，熟练使用Excel/PPT。</li>
+                    </ul>
+                </div>
+
+                <!-- 杭州澄旭元信息科技有限公司 -->
+                <div class="experience-item">
+                    <div class="company">杭州澄旭元信息科技有限公司</div>
+                    <div class="position">运营商务专员</div>
+                    <div class="duration">2023.10-2025.07</div>
+                    <ul class="responsibilities">
+                        <li>根据品牌产品（家清）推广计划，进行主播资源的拓展、整合、关系建立与维护。</li>
+                        <li>负责直播对接、寄样、跟踪样品、确认排期、合同签订、及跟进等相关工作。</li>
+                        <li>跟进直播中产生的问题，反馈处理并给予解决方案，保持与主播的良好合作关系。</li>
+                        <li>负责抖音、快手的店铺日常运营，产品链接、后台操作，分销定向专链等等一系列的运营工作。</li>
+                        <li>找寻合适的团长进行提报团，增加GMV。</li>
+                        <li>达人后期维护，及后续的新品推上。</li>
+                    </ul>
+                </div>
+
+                <!-- 杭州豪悦护理用品股份有限公司 -->
+                <div class="experience-item">
+                    <div class="company">杭州豪悦护理用品股份有限公司</div>
+                    <div class="position">运营商务专员</div>
+                   极<div class="duration">2022.09-2023.10</div>
+                    <ul class="responsibilities">
+                        <li>根据品牌产品（个护卫生巾）推广计划，进行主播资源的拓展、整合、关系建立与维护。</li>
+                        <li>负责直播对接、寄样、跟踪样品、确认排期、合同签订、及跟进等相关工作。</li>
+                        <li>跟进直播中产生的问题，反馈处理并给予解决方案，保持与主播的良好合作关系。</li>
+                        <li>负责抖音、快手的店铺日常运营，产品链接、后台操作，分销定向专链等等一系列的运营工作。</li>
+                        <li>找寻合适的团长进行提报团，增加GMV。</li>
+                        <li>达人后期维护，及后续的新品推上。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 教育背景 -->
+            <section id="education" class="content-section">
+                <h2 class="section-title">教育背景</h2>
+                
+                <div class="experience-item">
+                    <div class="company">辽宁科技大学</div>
+                    <div class="position">本科 机械设计制造及其自动化 2020-2022</div>
+                    <div class="duration"></div>
+                    <ul class="responsibilities">
+                        <li>专业排名: 前1%</li>
+                        <li>担任团委副书记、班级学委。成绩优异，成绩及综合排名均为专业第一。连续数年均获得校奖学金及国家励志奖学金。组织过晚会，辩论赛，演讲比赛等一系列校内活动。</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 返回首页按钮 -->
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        返回首页
+    </a>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        // 导航菜单交互
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有active类
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // 添加active类到当前链接
+                    this.classList.add('active');
+                    
+                    // 滚动到对应章节
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // 滚动时更新导航激活状态
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

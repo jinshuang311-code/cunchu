@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHUANG ZI</title>
+    <meta name="description" content="SHUANG ZI的个人主页">
+    
+    <!-- CDN 资源 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 光线流动背景 -->
+    <div class="light-trail" id="lightTrail"></div>
+    
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo" id="mainLogo">SHUANG ZI</h1>
+            <nav class="social-nav">
+                <a href="#" class="social-nav-link" data-platform="douyin">
+                    抖音
+                </a>
+                <a href="#" class="social-nav-link" data-platform="xiaohongshu">
+                    小红书
+                </a>
+                <a href="#" class="social-nav-link" data-platform="wechat">
+                    微信
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 中心展示区域 -->
+        <section class="hero-center">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="glowing-text" id="glowingText">
+                        <span class="text-segment">S</span>
+                        <span class="text-segment">H</span>
+                        <span class="text-segment">U</span>
+                        <span class="text-segment">A</span>
+                        <span class="text-segment">N</span>
+                        <span class="text-segment">G</span>
+                        <span class="text-segment"> </span>
+                        <span class="text-segment">Z</span>
+                        <span class="text-segment">I</span>
+                    </h2>
+                    <p class="subtitle">探索 · 创造 · 分享</p>
+                    <!-- View content按钮 -->
+                    <a href="resume.html" class="view-content-btn">
+                        View content
+                        <span class="arrow">→</span>
+                        <span class="underline"></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- 微信二维码弹窗 -->
+<div class="modal" id="wechatModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>微信二维码</h3>
+        <img src="bab7ea8eb177d51679710cc44b0b3fdd.jpg" alt="微信二维码" class="qrcode-image">
+        <p>扫描二维码添加微信</p>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>

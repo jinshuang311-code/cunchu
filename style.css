@@ -1,0 +1,404 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #ffffff;
+    background: #000000;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 光线流动背景 */
+.light-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.1) 0%, transparent 50%);
+}
+
+/* 头部导航 */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 2rem 0;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255, 20, 147, 0.8); }
+    50% { text-shadow: 0 0 40px rgba(255, 20, 147, 1.2), 0 0 60px rgba(255, 20, 147, 0.6); }
+}
+
+/* 中心展示区域 */
+.hero-center {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.glowing-text {
+    font-size: 6rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.text-segment {
+    display: inline-block;
+    animation: textFlow 2s ease-in-out infinite;
+    animation-delay: calc(var(--delay) * 0.1s);
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.text-segment:hover {
+    opacity: 1;
+    transform: scale(1.2);
+    text-shadow: 0 0 30px rgba(255, 20, 147, 1);
+}
+
+@keyframes textFlow {
+    0%, 100% {
+        opacity: 0.7;
+        text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+    }
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 25px rgba(255, 20, 147, 1), 0 0 40px rgba(255, 20, 147, 0.8);
+    }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #cccccc;
+    opacity: 0;
+    animation: fadeInUp 2s ease-in-out 1s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 鼠标悬停光效 */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50px;
+    left: -50px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 20, 147, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.1s ease;
+    z-index: 9999;
+}
+
+body:hover::before {
+    transform: translate(var(--mouse-x), var(--mouse-y)) scale(1);
+}
+
+/* View content按钮样式 */
+.view-content-btn {
+    display: inline-flex;
+    align-items: center;
+    color: #999999;
+    text-decoration: none;
+    font-size: 1rem; /* 字体大小减小 */
+    font-weight: 500;
+    margin-top: 6rem; /* 增加上边距，与logo的2rem padding保持一致 */
+    position: relative;
+    padding: 0.6rem 1.2rem; /* 减小内边距 */
+    transition: all 0.3s ease;
+    background: rgba(153, 153, 153, 0.1);
+    border-radius: 6px; /* 减小圆角 */
+    border: 1px solid rgba(153, 153, 153, 0.3);
+}
+
+.view-content-btn .arrow {
+    margin-left: 0.4rem; /* 减小箭头间距 */
+    transition: transform 0.3s ease;
+}
+
+.view-content-btn .underline {
+    position: absolute;
+    bottom: -2px;
+    left: 1.2rem; /* 调整下划线位置 */
+    right: 1.2rem;
+    height: 1px;
+    background: #999999;
+    transition: all 0.3s ease;
+}
+
+.view-content-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.view-content-btn:hover .arrow {
+    transform: translateX(4px);
+}
+
+.view-content-btn:hover .underline {
+    background: #ffffff;
+    transform: translateY(-4px);
+    opacity: 0.8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .view-content-btn {
+        font-size: 0.9rem; /* 移动端字体更小 */
+        padding: 0.5rem 1rem;
+        margin-top: 5rem; /* 移动端边距调整 */
+    }
+}
+
+@media (max-width: 480px) {
+    .view-content-btn {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+        margin-top: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .glowing-text {
+        font-size: 3.5rem;
+        flex-wrap: wrap;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .glowing-text {
+        font-size: 2.5rem;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+}
+
+/* 头部导航容器 */
+.header .container {
+    display: flex;
+    justify-content: space-between; /* 左右分布 */
+    align-items: center;
+    width: 100%;
+}
+
+/* 社交媒体导航 */
+.social-nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.social-nav-link {
+    color: #999999;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    background: rgba(153, 153, 153, 0.05);
+    border: 1px solid rgba(153, 153, 153, 0.2);
+}
+
+.social-nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .social-nav {
+        gap: 1rem;
+    }
+    
+    .social-nav-link {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .social-nav {
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .social-nav-link {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+/* 微信弹窗样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.1), rgba(199, 21, 133, 0.1));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 105, 180, 0.3);
+    border-radius: 20px;
+    margin: 10% auto;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 50px rgba(255, 105, 180, 0.3);
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff69b4;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #ff1493;
+}
+
+.qrcode-image {
+    width: 200px;
+    height: 200px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+.modal-content h3 {
+    color: #ff69b4;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.modal-content p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+/* 二级页面样式补充 */
+.main-content {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 确保光线背景覆盖全屏 */
+.light-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 返回首页按钮样式 */
+.back-btn {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: rgba(255, 105, 180, 0.1);
+    color: #ff69b4;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 105, 180, 0.3);
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+.back-btn:hover {
+    background: rgba(255, 105, 180, 0.2);
+    transform: translateY(-50%) translateX(-5px);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+.back-btn i {
+    margin-right: 8px;
+    font-size: 12px;
+}
